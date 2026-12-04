@@ -208,8 +208,6 @@ tbody tr:nth-child(even) {
   background-color: #f8fafc;
 }
 
-/* New data summary section */
-
 .data-summary {
   margin: 25px 0;
   padding: 22px;
@@ -354,20 +352,12 @@ footer {
   <p>
     This section explores software vulnerabilities
     listed in the CISA Known Exploited Vulnerabilities
-    Catalog. Upload our CSV dataset to generate the
-    interactive charts.
+    Catalog. The dataset loads automatically when
+    you open this website.
   </p>
 
-  <h3>Upload the Dataset</h3>
-
-  <input
-    type="file"
-    id="csvFile"
-    accept=".csv,text/csv"
-  >
-
   <p id="uploadStatus" class="note">
-    Upload the CISA CSV file to begin.
+    Loading CISA dataset...
   </p>
 
   <h3>Filter the Data</h3>
@@ -401,8 +391,6 @@ footer {
   <p id="filterStatus" class="note">
     Waiting for dataset.
   </p>
-
-  <!-- New interactive data summary -->
 
   <div class="data-summary" id="dataSummary">
 
@@ -482,7 +470,7 @@ footer {
 
   <p>
     The reset button removes the filters and
-    displays the complete uploaded dataset again.
+    displays the complete dataset again.
   </p>
 
   <p>
@@ -586,7 +574,7 @@ footer {
   </div>
 
   <p class="note">
-    The charts use data from the uploaded CSV.
+    The charts use our saved CSV dataset.
     They do not automatically retrieve new records
     from CISA.
   </p>
@@ -656,10 +644,10 @@ footer {
 
 let allRecords = [];
 
-const fileInput = document.getElementById("csvFile");
 const vendorFilter = document.getElementById("vendorFilter");
 const startDate = document.getElementById("startDate");
 const endDate = document.getElementById("endDate");
+const resetButton = document.getElementById("resetButton");
 
 // Read CSV files, including quoted commas and newlines.
 
@@ -713,15 +701,22 @@ function parseCSV(text) {
   return rows;
 }
 
-// Upload and process CSV dataset.
+// Automatically load and process the CSV dataset.
 
-fileInput.addEventListener("change", async function(event) {
-  const file = event.target.files[0];
-
-  if (!file) return;
+async function loadDataset() {
 
   try {
-    const text = await file.text();
+
+    const response = await fetch(
+      "./known_exploited_vulnerabilities.csv"
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load the CSV dataset.");
+    }
+
+    const text = await response.text();
+
     const rows = parseCSV(text);
 
     if (rows.length < 2) {
@@ -755,7 +750,7 @@ fileInput.addEventListener("change", async function(event) {
     allRecords = records;
 
     document.getElementById("recordCount").textContent =
-      rows.length - 1;
+      (rows.length - 1).toLocaleString();
 
     document.getElementById("columnCount").textContent =
       headers.length;
@@ -767,25 +762,36 @@ fileInput.addEventListener("change", async function(event) {
       lastDate;
 
     document.getElementById("uploadStatus").textContent =
-      "Loaded " + records.length +
-      " valid records from " + file.name;
+      "Dataset loaded successfully: " +
+      records.length.toLocaleString() +
+      " valid records.";
 
     populateVendors();
     resetFilters();
 
   } catch (error) {
+
     allRecords = [];
 
     document.getElementById("uploadStatus").textContent =
-      "Error: " + error.message;
+      "Error loading dataset: " + error.message;
 
     document.getElementById("filterStatus").textContent =
-      "Please upload a valid CISA CSV.";
+      "The dataset could not be loaded.";
 
-    populateVendors();
-    resetFilters();
+    drawMessage(
+      document.getElementById("vendorChart"),
+      "Dataset unavailable."
+    );
+
+    drawMessage(
+      document.getElementById("monthlyChart"),
+      "Dataset unavailable."
+    );
+
+    console.error(error);
   }
-});
+}
 
 // Fill vendor dropdown.
 
@@ -831,8 +837,9 @@ function updateCharts() {
   const records = getFilteredRecords();
 
   document.getElementById("filterStatus").textContent =
-    "Showing " + records.length +
-    " of " + allRecords.length + " valid records.";
+    "Showing " + records.length.toLocaleString() +
+    " of " + allRecords.length.toLocaleString() +
+    " valid records.";
 
   updateDataSummary(records);
 
@@ -840,14 +847,10 @@ function updateCharts() {
   drawMonthlyChart(records);
 }
 
-// New Data Summary function.
+// Data Summary function.
 
 function updateDataSummary(records) {
-  const summary = document.getElementById("dataSummary");
-
-  if (!summary) return;
-
-  const vendorCounts = {};
+  const vendorCounts = Object.create(null);
 
   records.forEach(record => {
     vendorCounts[record.vendor] =
@@ -907,12 +910,12 @@ function drawMessage(svg, message) {
 function drawEmptyCharts() {
   drawMessage(
     document.getElementById("vendorChart"),
-    "Upload the CISA CSV to display this chart."
+    "Loading dataset..."
   );
 
   drawMessage(
     document.getElementById("monthlyChart"),
-    "Upload the CISA CSV to display this chart."
+    "Loading dataset..."
   );
 }
 
@@ -927,7 +930,7 @@ function drawVendorChart(records) {
     return;
   }
 
-  const counts = {};
+  const counts = Object.create(null);
 
   records.forEach(record => {
     counts[record.vendor] =
@@ -1029,8 +1032,6 @@ function drawMonthlyChart(records) {
     fill: "#172337"
   }, "Monthly CISA Catalog Additions");
 
-  // Horizontal grid lines.
-
   for (let i = 0; i <= 4; i++) {
     const value = maximum * i / 4;
     const y = bottom - chartHeight * i / 4;
@@ -1094,8 +1095,6 @@ function drawMonthlyChart(records) {
     circle.appendChild(tooltip);
   });
 
-  // Display a manageable number of month labels.
-
   const step = Math.max(
     1,
     Math.ceil(months.length / 7)
@@ -1117,36 +1116,37 @@ function drawMonthlyChart(records) {
   });
 
   addSVG(svg, "text", {
-    x: 360,
-    y: 385,
+    x: 350,
+    y: 380,
     "text-anchor": "middle",
-    "font-size": 14,
+    "font-size": 15,
     fill: "#53657a"
-  }, "Month added to CISA catalog");
+  }, "Catalog Addition Month");
 }
 
-// Reset all filters.
+// Reset filters.
 
 function resetFilters() {
   vendorFilter.value = "all";
   startDate.value = "";
   endDate.value = "";
-
   updateCharts();
 }
 
-// Update whenever a filter changes.
+// Filter event listeners.
 
 vendorFilter.addEventListener("change", updateCharts);
+
 startDate.addEventListener("change", updateCharts);
+
 endDate.addEventListener("change", updateCharts);
 
-document.getElementById("resetButton")
-  .addEventListener("click", resetFilters);
+resetButton.addEventListener("click", resetFilters);
 
-// Display empty charts before CSV upload.
+// Load the dataset when the website opens.
 
 drawEmptyCharts();
+loadDataset();
 
 </script>
 
