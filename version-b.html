@@ -1,0 +1,1154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity and Student Life</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #f3f6fa;
+  color: #172337;
+}
+
+header {
+  padding: 28px 20px;
+  background-color: #13243b;
+  color: white;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 30px;
+}
+
+header p {
+  color: #d7e3f4;
+  margin-bottom: 0;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background-color: #203852;
+}
+
+nav a {
+  padding: 8px 14px;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+nav a:hover {
+  background-color: #365575;
+}
+
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+section {
+  margin-bottom: 28px;
+  padding: 30px;
+  background-color: white;
+  border: 1px solid #dce3ec;
+  border-radius: 12px;
+}
+
+h2 {
+  margin-top: 0;
+  color: #163d66;
+}
+
+h3 {
+  color: #203852;
+}
+
+.intro h2 {
+  font-size: 34px;
+}
+
+.button, button {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #175c9e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.button:hover, button:hover {
+  background-color: #103f6d;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.card {
+  padding: 22px;
+  background-color: #edf4fc;
+  border-radius: 8px;
+}
+
+.stat {
+  display: block;
+  color: #175c9e;
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0;
+  padding: 20px;
+  background-color: #edf4fc;
+  border-radius: 8px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-weight: bold;
+}
+
+select, input {
+  padding: 10px;
+  border: 1px solid #aebed0;
+  border-radius: 5px;
+  font-size: 14px;
+  max-width: 100%;
+}
+
+.chart-container {
+  margin: 25px 0;
+  padding: 20px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.chart-container svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.note, figcaption {
+  color: #4f6074;
+  font-size: 14px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+th, td {
+  padding: 13px;
+  border: 1px solid #dce3ec;
+  text-align: left;
+}
+
+th {
+  background-color: #203852;
+  color: white;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f3f6fa;
+}
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.team-member {
+  padding: 22px;
+  border: 1px solid #dce3ec;
+  border-radius: 8px;
+  background-color: #f8fafc;
+}
+
+/* New data summary section */
+
+.data-summary {
+  margin: 25px 0;
+  padding: 22px;
+  background-color: #edf4fc;
+  border: 1px solid #dce3ec;
+  border-radius: 10px;
+}
+
+.data-summary h3 {
+  margin-top: 0;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.summary-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 20px;
+  border: 1px solid #dce3ec;
+}
+
+.summary-card h4 {
+  margin: 0 0 10px;
+  color: #4f6074;
+}
+
+.summary-number {
+  display: block;
+  font-size: 28px;
+  font-weight: bold;
+  color: #175c9e;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  padding: 25px;
+  background-color: #13243b;
+  color: white;
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  main {
+    width: 94%;
+  }
+
+  section {
+    padding: 20px;
+  }
+
+  .cards, .team, .summary-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .intro h2 {
+    font-size: 28px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Cybersecurity and Student Life</h1>
+  <p>A Tech and Student Life Group Project</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#visualizations">Visualizations</a>
+  <a href="#dataset">Dataset</a>
+  <a href="#about">About Us</a>
+</nav>
+
+<main>
+
+<section id="home" class="intro">
+
+  <h2>Understanding Software Vulnerabilities</h2>
+
+  <p>
+    College students use technology for assignments,
+    communication, and accessing school resources.
+    Our project explores software vulnerabilities using
+    the CISA Known Exploited Vulnerabilities Catalog.
+  </p>
+
+  <p>
+    We want to make cybersecurity information easier
+    to understand through charts, simple explanations,
+    and an organized website.
+  </p>
+
+  <a class="button" href="#visualizations">
+    Explore the Data
+  </a>
+
+  <div class="cards">
+
+    <div class="card">
+      <span class="stat" id="recordCount">1,710</span>
+      <p>Vulnerability records in our original dataset</p>
+    </div>
+
+    <div class="card">
+      <span class="stat" id="columnCount">12</span>
+      <p>Columns describing the records</p>
+    </div>
+
+    <div class="card">
+      <span class="stat" id="latestDate">Sept. 14</span>
+      <p>Latest catalog addition in our 2026 snapshot</p>
+    </div>
+
+  </div>
+
+  <h3>Why This Topic Matters</h3>
+
+  <p>
+    Understanding software vulnerabilities can help
+    students see why software updates and security
+    awareness matter. The CISA catalog identifies
+    vulnerabilities that attackers have already exploited.
+  </p>
+
+  <p class="note">
+    This dataset does not directly measure attacks on
+    students or colleges.
+  </p>
+
+</section>
+
+<section id="visualizations">
+
+  <h2>Interactive Data Visualizations</h2>
+
+  <p>
+    This section explores software vulnerabilities
+    listed in the CISA Known Exploited Vulnerabilities
+    Catalog. Upload our CSV dataset to generate the
+    interactive charts.
+  </p>
+
+  <h3>Upload the Dataset</h3>
+
+  <input
+    type="file"
+    id="csvFile"
+    accept=".csv,text/csv"
+  >
+
+  <p id="uploadStatus" class="note">
+    Upload the CISA CSV file to begin.
+  </p>
+
+  <h3>Filter the Data</h3>
+
+  <div class="filters">
+
+    <div class="filter-group">
+      <label for="vendorFilter">Vendor</label>
+      <select id="vendorFilter" disabled>
+        <option value="all">All Vendors</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="startDate">Start Date</label>
+      <input type="date" id="startDate" disabled>
+    </div>
+
+    <div class="filter-group">
+      <label for="endDate">End Date</label>
+      <input type="date" id="endDate" disabled>
+    </div>
+
+    <div class="filter-group">
+      <label>Reset Filters</label>
+      <button id="resetButton" disabled>Reset</button>
+    </div>
+
+  </div>
+
+  <p id="filterStatus" class="note">
+    Waiting for dataset.
+  </p>
+
+  <!-- New interactive data summary -->
+
+  <div class="data-summary" id="dataSummary">
+
+    <h3>Data Summary</h3>
+
+    <p>
+      This summary automatically updates when you
+      change the vendor or date filters.
+    </p>
+
+    <div class="summary-cards">
+
+      <div class="summary-card">
+        <h4>Matching Records</h4>
+        <span class="summary-number" id="matchingRecords">
+          0
+        </span>
+      </div>
+
+      <div class="summary-card">
+        <h4>Top Vendor</h4>
+        <span class="summary-number" id="topVendor">
+          No data
+        </span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <h3>Chart 1: Top Five Vendors</h3>
+
+  <p>
+    This chart compares the five vendors with the
+    most vulnerability records in the selected data.
+  </p>
+
+  <div class="chart-container">
+    <svg
+      id="vendorChart"
+      viewBox="0 0 700 400"
+      role="img"
+      aria-label="Top five vendors bar chart"
+    ></svg>
+  </div>
+
+  <p class="note">
+    A higher number of catalog entries does not
+    necessarily mean a vendor is less secure.
+  </p>
+
+  <h3>Chart 2: Monthly Vulnerability Trends</h3>
+
+  <p>
+    This chart shows how many vulnerability records
+    CISA added to its catalog each month.
+    Use the filters above to explore specific vendors
+    and time periods.
+  </p>
+
+  <div class="chart-container">
+    <svg
+      id="monthlyChart"
+      viewBox="0 0 700 400"
+      role="img"
+      aria-label="Monthly vulnerability trend chart"
+    ></svg>
+  </div>
+
+  <h3>What Makes These Charts Interactive?</h3>
+
+  <p>
+    Users can select a software vendor and choose
+    a date range. Both charts update automatically
+    based on the selected records.
+  </p>
+
+  <p>
+    The reset button removes the filters and
+    displays the complete uploaded dataset again.
+  </p>
+
+  <p>
+    The Data Summary section also updates automatically
+    to show the number of matching records and the
+    vendor with the most entries.
+  </p>
+
+  <p class="note">
+    Dates represent when vulnerabilities were added
+    to the CISA catalog, not when attacks occurred.
+  </p>
+
+</section>
+
+<section id="dataset">
+
+  <h2>About the Dataset</h2>
+
+  <p>
+    Our project uses the CISA Known Exploited
+    Vulnerabilities Catalog. CISA stands for the
+    Cybersecurity and Infrastructure Security Agency.
+  </p>
+
+  <p>
+    Our original CSV snapshot contains 1,710 records
+    and 12 columns, with catalog addition dates from
+    November 3, 2021, through September 14, 2026.
+  </p>
+
+  <p>
+    <a
+      href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Visit the Official CISA Catalog
+    </a>
+  </p>
+
+  <h3>Important Dataset Fields</h3>
+
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr>
+          <td>cveID</td>
+          <td>Vulnerability identifier</td>
+        </tr>
+
+        <tr>
+          <td>vendorProject</td>
+          <td>Software vendor or project</td>
+        </tr>
+
+        <tr>
+          <td>product</td>
+          <td>Affected software product</td>
+        </tr>
+
+        <tr>
+          <td>vulnerabilityName</td>
+          <td>Name of the vulnerability</td>
+        </tr>
+
+        <tr>
+          <td>dateAdded</td>
+          <td>Date added to the CISA catalog</td>
+        </tr>
+
+        <tr>
+          <td>shortDescription</td>
+          <td>Explanation of the vulnerability</td>
+        </tr>
+
+        <tr>
+          <td>requiredAction</td>
+          <td>Recommended remediation action</td>
+        </tr>
+
+        <tr>
+          <td>dueDate</td>
+          <td>Remediation deadline</td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <p class="note">
+    The charts use data from the uploaded CSV.
+    They do not automatically retrieve new records
+    from CISA.
+  </p>
+
+</section>
+
+<section id="about">
+
+  <h2>About Us</h2>
+
+  <div class="team">
+
+    <div class="team-member">
+
+      <h3>Banjou Drame</h3>
+
+      <p>
+        I am an Informatics student at IU Indianapolis.
+        My interests include cybersecurity and networking.
+      </p>
+
+      <p>
+        My project focuses on working with the dataset,
+        creating visualizations, and developing
+        the website layout.
+      </p>
+
+    </div>
+
+    <div class="team-member">
+
+      <h3>Jeremiah Johnson</h3>
+
+      <p>
+        Jeremiah handled the presentation narration.
+      </p>
+
+      <p>
+        His planned project focus is researching how
+        cybersecurity issues connect to college
+        students and campus technology.
+      </p>
+
+    </div>
+
+  </div>
+
+  <h3>Our Goal</h3>
+
+  <p>
+    Our goal is to make cybersecurity data easier
+    for students to understand and explain its
+    connection to student life.
+  </p>
+
+</section>
+
+</main>
+
+<footer>
+  <p>Cybersecurity and Student Life</p>
+  <p>Banjou Drame and Jeremiah Johnson</p>
+  <p>IU Indianapolis | Fall 2026</p>
+</footer>
+
+<script>
+
+let allRecords = [];
+
+const fileInput = document.getElementById("csvFile");
+const vendorFilter = document.getElementById("vendorFilter");
+const startDate = document.getElementById("startDate");
+const endDate = document.getElementById("endDate");
+
+// Read CSV files, including quoted commas and newlines.
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+
+  text = text.replace(/^\uFEFF/, "");
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+
+    if (char === '"') {
+      if (quoted && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else {
+        quoted = !quoted;
+      }
+    } else if (char === "," && !quoted) {
+      row.push(field);
+      field = "";
+    } else if (
+      (char === "\n" || char === "\r") && !quoted
+    ) {
+      if (char === "\r" && text[i + 1] === "\n") {
+        i++;
+      }
+
+      row.push(field);
+
+      if (row.some(value => value.trim() !== "")) {
+        rows.push(row);
+      }
+
+      row = [];
+      field = "";
+    } else {
+      field += char;
+    }
+  }
+
+  row.push(field);
+
+  if (row.some(value => value.trim() !== "")) {
+    rows.push(row);
+  }
+
+  return rows;
+}
+
+// Upload and process CSV dataset.
+
+fileInput.addEventListener("change", async function(event) {
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const rows = parseCSV(text);
+
+    if (rows.length < 2) {
+      throw new Error("The CSV has no data rows.");
+    }
+
+    const headers = rows[0].map(h => h.trim());
+
+    const vendorIndex = headers.indexOf("vendorProject");
+    const dateIndex = headers.indexOf("dateAdded");
+
+    if (vendorIndex === -1 || dateIndex === -1) {
+      throw new Error(
+        "CSV must contain vendorProject and dateAdded columns."
+      );
+    }
+
+    const records = rows.slice(1).map(row => ({
+      vendor: (row[vendorIndex] || "").trim(),
+      date: (row[dateIndex] || "").trim()
+    })).filter(record =>
+      record.vendor &&
+      /^\d{4}-\d{2}-\d{2}$/.test(record.date) &&
+      !Number.isNaN(Date.parse(record.date))
+    );
+
+    if (records.length === 0) {
+      throw new Error("No valid vendor and date records found.");
+    }
+
+    allRecords = records;
+
+    document.getElementById("recordCount").textContent =
+      rows.length - 1;
+
+    document.getElementById("columnCount").textContent =
+      headers.length;
+
+    const dates = records.map(r => r.date).sort();
+    const lastDate = dates[dates.length - 1];
+
+    document.getElementById("latestDate").textContent =
+      lastDate;
+
+    document.getElementById("uploadStatus").textContent =
+      "Loaded " + records.length +
+      " valid records from " + file.name;
+
+    populateVendors();
+    resetFilters();
+
+  } catch (error) {
+    allRecords = [];
+
+    document.getElementById("uploadStatus").textContent =
+      "Error: " + error.message;
+
+    document.getElementById("filterStatus").textContent =
+      "Please upload a valid CISA CSV.";
+
+    populateVendors();
+    resetFilters();
+  }
+});
+
+// Fill vendor dropdown.
+
+function populateVendors() {
+  const vendors = [...new Set(
+    allRecords.map(record => record.vendor)
+  )].sort();
+
+  vendorFilter.innerHTML =
+    '<option value="all">All Vendors</option>';
+
+  vendors.forEach(vendor => {
+    const option = document.createElement("option");
+    option.value = vendor;
+    option.textContent = vendor;
+    vendorFilter.appendChild(option);
+  });
+}
+
+// Filter records.
+
+function getFilteredRecords() {
+  return allRecords.filter(record => {
+    const matchesVendor =
+      vendorFilter.value === "all" ||
+      record.vendor === vendorFilter.value;
+
+    const matchesStart =
+      !startDate.value ||
+      record.date >= startDate.value;
+
+    const matchesEnd =
+      !endDate.value ||
+      record.date <= endDate.value;
+
+    return matchesVendor && matchesStart && matchesEnd;
+  });
+}
+
+// Update charts and summary together.
+
+function updateCharts() {
+  const records = getFilteredRecords();
+
+  document.getElementById("filterStatus").textContent =
+    "Showing " + records.length +
+    " of " + allRecords.length + " valid records.";
+
+  updateDataSummary(records);
+
+  drawVendorChart(records);
+  drawMonthlyChart(records);
+}
+
+// New Data Summary function.
+
+function updateDataSummary(records) {
+  const summary = document.getElementById("dataSummary");
+
+  if (!summary) return;
+
+  const vendorCounts = {};
+
+  records.forEach(record => {
+    vendorCounts[record.vendor] =
+      (vendorCounts[record.vendor] || 0) + 1;
+  });
+
+  const topVendor = Object.entries(vendorCounts)
+    .sort((a, b) => b[1] - a[1])[0];
+
+  document.getElementById("matchingRecords").textContent =
+    records.length.toLocaleString();
+
+  document.getElementById("topVendor").textContent =
+    topVendor ? topVendor[0] : "None";
+}
+
+// SVG helper functions.
+
+function createSVGElement(tag, attributes, text) {
+  const element = document.createElementNS(
+    "http://www.w3.org/2000/svg",
+    tag
+  );
+
+  for (const key in attributes) {
+    element.setAttribute(key, attributes[key]);
+  }
+
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+
+  return element;
+}
+
+function addSVG(svg, tag, attributes, text) {
+  const element = createSVGElement(
+    tag, attributes, text
+  );
+
+  svg.appendChild(element);
+  return element;
+}
+
+function drawMessage(svg, message) {
+  svg.innerHTML = "";
+
+  addSVG(svg, "text", {
+    x: 350,
+    y: 190,
+    "text-anchor": "middle",
+    fill: "#53657a",
+    "font-size": 17
+  }, message);
+}
+
+function drawEmptyCharts() {
+  drawMessage(
+    document.getElementById("vendorChart"),
+    "Upload the CISA CSV to display this chart."
+  );
+
+  drawMessage(
+    document.getElementById("monthlyChart"),
+    "Upload the CISA CSV to display this chart."
+  );
+}
+
+// Chart 1: Top Five Vendors.
+
+function drawVendorChart(records) {
+  const svg = document.getElementById("vendorChart");
+  svg.innerHTML = "";
+
+  if (!records.length) {
+    drawMessage(svg, "No matching records.");
+    return;
+  }
+
+  const counts = {};
+
+  records.forEach(record => {
+    counts[record.vendor] =
+      (counts[record.vendor] || 0) + 1;
+  });
+
+  const topVendors = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 5);
+
+  const maximum = Math.max(
+    ...topVendors.map(item => item[1])
+  );
+
+  addSVG(svg, "text", {
+    x: 25,
+    y: 35,
+    "font-size": 21,
+    "font-weight": "bold",
+    fill: "#172337"
+  }, "Top Five Vendors by Catalog Entries");
+
+  topVendors.forEach((item, index) => {
+    const [vendor, count] = item;
+    const y = 80 + index * 57;
+    const width = (count / maximum) * 390;
+
+    addSVG(svg, "text", {
+      x: 160,
+      y: y + 23,
+      "text-anchor": "end",
+      "font-size": 15,
+      fill: "#172337"
+    }, vendor.length > 19
+      ? vendor.slice(0, 18) + "…"
+      : vendor
+    );
+
+    addSVG(svg, "rect", {
+      x: 180,
+      y: y,
+      width: width,
+      height: 32,
+      fill: "#175c9e",
+      rx: 3
+    });
+
+    addSVG(svg, "text", {
+      x: 190 + width,
+      y: y + 23,
+      "font-size": 15,
+      fill: "#172337"
+    }, count.toLocaleString());
+  });
+
+  addSVG(svg, "text", {
+    x: 370,
+    y: 380,
+    "text-anchor": "middle",
+    "font-size": 15,
+    fill: "#53657a"
+  }, "Number of catalog entries");
+}
+
+// Chart 2: Monthly Vulnerability Trends.
+
+function drawMonthlyChart(records) {
+  const svg = document.getElementById("monthlyChart");
+  svg.innerHTML = "";
+
+  if (!records.length) {
+    drawMessage(svg, "No matching records.");
+    return;
+  }
+
+  const counts = {};
+
+  records.forEach(record => {
+    const month = record.date.slice(0, 7);
+    counts[month] = (counts[month] || 0) + 1;
+  });
+
+  const months = Object.keys(counts).sort();
+  const values = months.map(month => counts[month]);
+
+  const maximum = Math.max(...values, 1);
+
+  const left = 65;
+  const top = 65;
+  const chartWidth = 590;
+  const chartHeight = 260;
+  const bottom = top + chartHeight;
+
+  addSVG(svg, "text", {
+    x: 25,
+    y: 35,
+    "font-size": 21,
+    "font-weight": "bold",
+    fill: "#172337"
+  }, "Monthly CISA Catalog Additions");
+
+  // Horizontal grid lines.
+
+  for (let i = 0; i <= 4; i++) {
+    const value = maximum * i / 4;
+    const y = bottom - chartHeight * i / 4;
+
+    addSVG(svg, "line", {
+      x1: left,
+      y1: y,
+      x2: left + chartWidth,
+      y2: y,
+      stroke: "#dce3ec"
+    });
+
+    addSVG(svg, "text", {
+      x: left - 10,
+      y: y + 5,
+      "text-anchor": "end",
+      "font-size": 12,
+      fill: "#53657a"
+    }, Math.round(value));
+  }
+
+  const points = months.map((month, index) => {
+    const x = months.length === 1
+      ? left + chartWidth / 2
+      : left + index * chartWidth / (months.length - 1);
+
+    const y = bottom -
+      (counts[month] / maximum) * chartHeight;
+
+    return {
+      x,
+      y,
+      month,
+      count: counts[month]
+    };
+  });
+
+  if (points.length > 1) {
+    addSVG(svg, "polyline", {
+      points: points.map(p => p.x + "," + p.y).join(" "),
+      fill: "none",
+      stroke: "#175c9e",
+      "stroke-width": 3,
+      "stroke-linejoin": "round"
+    });
+  }
+
+  points.forEach(point => {
+    const circle = addSVG(svg, "circle", {
+      cx: point.x,
+      cy: point.y,
+      r: 3.5,
+      fill: "#175c9e"
+    });
+
+    const tooltip = createSVGElement("title", {});
+
+    tooltip.textContent =
+      point.month + ": " + point.count + " entries";
+
+    circle.appendChild(tooltip);
+  });
+
+  // Display a manageable number of month labels.
+
+  const step = Math.max(
+    1,
+    Math.ceil(months.length / 7)
+  );
+
+  points.forEach((point, index) => {
+    if (
+      index % step === 0 ||
+      index === points.length - 1
+    ) {
+      addSVG(svg, "text", {
+        x: point.x,
+        y: 348,
+        "text-anchor": "middle",
+        "font-size": 12,
+        fill: "#53657a"
+      }, point.month);
+    }
+  });
+
+  addSVG(svg, "text", {
+    x: 360,
+    y: 385,
+    "text-anchor": "middle",
+    "font-size": 14,
+    fill: "#53657a"
+  }, "Month added to CISA catalog");
+}
+
+// Reset all filters.
+
+function resetFilters() {
+  vendorFilter.value = "all";
+  startDate.value = "";
+  endDate.value = "";
+
+  updateCharts();
+}
+
+// Update whenever a filter changes.
+
+vendorFilter.addEventListener("change", updateCharts);
+startDate.addEventListener("change", updateCharts);
+endDate.addEventListener("change", updateCharts);
+
+document.getElementById("resetButton")
+  .addEventListener("click", resetFilters);
+
+// Display empty charts before CSV upload.
+
+drawEmptyCharts();
+
+</script>
+
+</body>
+</html>
